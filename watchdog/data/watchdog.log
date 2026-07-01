@@ -1,0 +1,4 @@
+[INFO] 2026-06-11T10:07:47.937124800 JDBC archive initialized: jdbc:h2:file:./data/watchdog-db;AUTO_SERVER=TRUE
+[INFO] 2026-06-11T10:11:51.717304100 JDBC archive initialized: jdbc:h2:file:./data/watchdog-db;AUTO_SERVER=TRUE
+[INFO] 2026-06-11T10:19:30.867808200 JDBC archive initialized: jdbc:h2:file:./data/watchdog-db;AUTO_SERVER=TRUE
+[INFO] 2026-06-11T10:23:14.760793100 JDBC archive initialized: jdbc:h2:file:./data/watchdog-db;AUTO_SERVER=TRUE

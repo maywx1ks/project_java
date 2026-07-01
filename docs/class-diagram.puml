@@ -1,0 +1,120 @@
+@startuml
+title Enterprise Watchdog - główny diagram klas
+
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+
+package "ui" {
+  class App
+  class WatchdogFrame
+  class ResourceDialog
+  class ResourceTableModel
+  class DashboardPanel
+  class SlaReportDialog
+  class AlertCenterDialog
+}
+
+package "model" {
+  class Resource
+  class ConnectionConfig
+  class MonitoringConfig
+  class AssertionConfig
+  class AlertConfig
+  enum ResourceType
+  enum AlertChannel
+}
+
+package "repository" {
+  class ResourceRepository
+}
+
+package "service" {
+  class ResourceService
+  class MonitoringService
+  class HistoryService
+  class AlertService
+  class AppLogger
+}
+
+package "monitoring" {
+  interface ResourceChecker
+  class DefaultResourceChecker
+  class HttpResourceChecker
+  class TcpResourceChecker
+  class UdpResourceChecker
+  class JdbcResourceChecker
+  class SystemProcessChecker
+  class CheckResult
+  class SlaStatistics
+  enum MonitoringStatus
+}
+
+package "storage" {
+  class JdbcArchiveStorage
+  class ResourceStorage
+  class CheckHistoryRecorder
+  class AlertStorage
+}
+
+package "alert" {
+  class AlertCenter
+  class AlertRecord
+  class SmtpEmailSender
+}
+
+package "config" {
+  class AppConfig
+}
+
+App --> WatchdogFrame
+WatchdogFrame --> ResourceTableModel
+WatchdogFrame --> ResourceDialog
+WatchdogFrame --> DashboardPanel
+WatchdogFrame --> ResourceService
+WatchdogFrame --> MonitoringService
+WatchdogFrame --> HistoryService
+WatchdogFrame --> AlertService
+
+ResourceTableModel --> ResourceRepository
+ResourceTableModel --> CheckResult
+ResourceTableModel --> SlaStatistics
+
+ResourceService --> ResourceRepository
+ResourceService --> ResourceStorage
+ResourceService --> JdbcArchiveStorage
+
+MonitoringService --> ResourceRepository
+MonitoringService --> ResourceChecker
+MonitoringService --> CheckResult
+
+DefaultResourceChecker ..|> ResourceChecker
+HttpResourceChecker ..|> ResourceChecker
+TcpResourceChecker ..|> ResourceChecker
+UdpResourceChecker ..|> ResourceChecker
+JdbcResourceChecker ..|> ResourceChecker
+SystemProcessChecker ..|> ResourceChecker
+DefaultResourceChecker --> HttpResourceChecker
+DefaultResourceChecker --> TcpResourceChecker
+DefaultResourceChecker --> UdpResourceChecker
+DefaultResourceChecker --> JdbcResourceChecker
+DefaultResourceChecker --> SystemProcessChecker
+
+HistoryService --> CheckHistoryRecorder
+HistoryService --> JdbcArchiveStorage
+AlertService --> AlertCenter
+AlertService --> AlertStorage
+AlertService --> JdbcArchiveStorage
+AlertService --> SmtpEmailSender
+
+JdbcArchiveStorage --> AppConfig
+SmtpEmailSender --> AppConfig
+
+Resource *-- ConnectionConfig
+Resource *-- MonitoringConfig
+Resource *-- AssertionConfig
+Resource *-- AlertConfig
+Resource --> ResourceType
+AlertConfig --> AlertChannel
+CheckResult --> MonitoringStatus
+
+@enduml

@@ -1,0 +1,33 @@
+1. Checklista - wymagania projektu
+Przedmiot: Programowanie w języku Java | Rok akademicki: 2025/2026
+Projekt: Enterprise watchdog - system monitorowania i analizy SLA
+Imię i nazwisko: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Nr indeksu: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Legenda:  - oczekuje, V - zaliczone, X - brak zaliczenia
+Wymagania funkcjonalne projektu
+ 1. obsługa różnorodnych zasobów: system musi umożliwiać monitorowanie minimum 5
+typów usług, takich jak bazy danych (JDBC), punkty końcowe API (REST), witryny WWW,
+czujniki sieciowe (TCP/UDP) oraz procesy systemowe.
+ 2. skalowalność monitoringu: aplikacja musi obsługiwać jednoczesne sprawdzanie co
+najmniej 20 niezależnych zasobów, realizowane w osobnych wątkach wykonawczych.
+ 3. indywidualna konfiguracja: system musi pozwalać na definiowanie parametrów oddzielnie dla każdego obiektu, w tym adresu, interwału odpytywania oraz danych uwierzytelniających.
+ 4. zaawansowane asercje: system musi weryfikować poprawność odpowiedzi na podstawie zdefiniowanych warunków, takich jak kody statusu HTTP, obecność fraz w treści
+odpowiedzi oraz progi czasu odpowiedzi (latency).
+ 5. zarządzanie alertami: aplikacja musi umożliwiać wybór kanału powiadomień (e-mail,
+log systemowy lub powiadomienie w GUI) indywidualnie dla każdego monitorowanego zasobu.
+ 6. parametryzacja czasu powiadomień: system musi udostępniać funkcję definiowania
+opóźnienia alertu oraz czasu uciszania (suppression) kolejnych powiadomień dla tego
+samego zdarzenia.
+ 7. analityka SLA: aplikacja musi automatycznie wyliczać statystyki dostępności dla każdego zasobu, w tym procentowy czas bezawaryjnej pracy (uptime), łączny czas przestojów (downtime) oraz średni czas opóźnienia.
+ 8. wizualizacja dashboard: interfejs graficzny musi prezentować aktualny status wszystkich zasobów za pomocą kolorów (zielony, żółty, czerwony) oraz wyświetlać historyczne
+wykresy wydajności.
+ 9. archiwizacja danych: system musi zapewniać trwały zapis każdego przeprowadzonego
+testu oraz każdego wystąpienia incydentu w relacyjnej bazie danych.
+1
+ 10. zarządzanie SLA: użytkownik musi mieć możliwość zdefiniowania wymaganego poziomu dostępności (SLA) dla każdego zasobu i otrzymywania informacji o jego naruszeniu.
+ 11. cel zadania: budowa aplikacji klasy Enterprise Watchdog, służącej do stałego nadzoru
+nad infrastrukturą IT. System ma działać podobnie do profesjonalnych narzędzi monitorujących (np. Monitis), umożliwiając definiowanie celów SLA i automatyczne raportowanie incydentów wieloma kanałami.
+Uwagi prowadzącego: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2

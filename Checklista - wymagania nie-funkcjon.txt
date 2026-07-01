@@ -1,0 +1,50 @@
+Checklista - wymagania nie-funkcjonalne projektu zaliczeniowego
+Przedmiot: Programowanie w języku Java | Rok akademicki: 2025/2026
+Imię i nazwisko: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Nr indeksu: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Legenda:  - oczekuje, V - zaliczone, X - brak zaliczenia
+§ 1. Wymagania techniczne
+ 1. Zasady czystego programowania (Clean Code)
+ 2. Obsługa wyjątków i mechanizmy kontroli błędów
+ 3. Dziennik aplikacji (logi INFO, WARN, ERROR)
+ 4. Testy jednostkowe automatyczne
+ 5. Specjalistyczne moduły i biblioteki zewnętrzne
+ 6. Dokumentacja JavaDoc
+ 7. Instrukcja wdrożenia i konfiguracji
+ 8. Ustandaryzowana struktura katalogów
+ 9. Persystencja danych (bazy danych, pliki)
+ 10. Graficzny interfejs użytkownika (GUI)
+ 11. Komunikacja zewnętrzna (REST lub DBMS)
+ 12. Konfiguracja zewnętrzna (np. pliki .properties)
+ 13. Wieloplatformowość (cechy języka Java)
+ 14. Dokumentacja użytkownika
+ 15. Diagram klas UML
+ 16. Uruchamianie z poziomu powłoki systemu
+§ 2. Kryteria oceny
+ 1. Zgodność z wymaganiami technicznymi
+ 2. Samodzielność i zrozumienie rozwiązań
+ 3. Uzasadnienie doboru struktur danych
+ 4. Prezentacja architektury i funkcjonalności
+ 5. Poprawność realizacji funkcjonalnej
+ 6. Kreatywność i własny wkład
+ 7. Struktura pakietów i podział na warstwy
+1
+§ 3. Weryfikacja jakości kodu (Clean Code)
+ 1. Znaczące nazwy i zgodność z konwencjami (camelCase, PascalCase)
+ 2. Zasada jednej odpowiedzialności (SRP)
+ 3. Małe metody (Small Functions) i niska metryka LOC
+ 4. Brak powtarzającego się kodu (Zasada DRY)
+ 5. Stosowanie stałych w miejsce magicznych liczb
+ 6. Priorytet czytelności kodu nad skrótowymi rozwiązaniami
+ 7. Spójne formatowanie i układ kodu
+ 8. Mały zakres widoczności zmiennych
+ 9. Jawna obsługa błędów (brak pustych bloków catch)
+ 10. Kod rozszerzalny i łatwy do zmiany
+ 11. Testowalność kodu (wstrzykiwanie zależności)
+ 12. Komentarze stosowane wyłącznie do wyjaśniania niezbędnych logik
+ 13. Niska złożoność cyklomatyczna
+ 14. Wysokie pokrycie testami jednostkowymi kluczowej logiki
+ 15. Niskie sprzężenie między klasami (Coupling)
+ 16. Wysoka spójność klas (Cohesion)
+Uwagi prowadzącego:
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
