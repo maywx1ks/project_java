@@ -1,5 +1,6 @@
 package com.enterprise;
-
+//cd "C:\Users\elsez\OneDrive\Рабочий стол\java\project\watchdog"
+//mvn compile exec:java
 
 import com.enterprise.ui.WatchdogFrame;
 import com.enterprise.ui.UiTheme;

@@ -36,7 +36,7 @@ copy /Y "%~dp0install-desktop-shortcut.ps1" "%APP_DIR%\install-desktop-shortcut.
   echo ^)
   echo if errorlevel 1 ^(
   echo   echo.
-  echo   echo Enterprise Watchdog could not start. Check Java 25 and the jar file.
+  echo   echo Enterprise Watchdog could not start. Check Java 21 and the jar file.
   echo   pause
   echo ^)
 ) > "%APP_DIR%\Enterprise Watchdog.cmd"

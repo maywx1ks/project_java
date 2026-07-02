@@ -1,6 +1,4 @@
-# Dziennik projektu Enterprise Watchdog
-
-Ten plik jest moim osobistym dziennikiem pracy nad projektem. Nie jest to zwykly README dla uzytkownika, tylko material pomocniczy do prezentacji i raportu. Pisze tutaj normalnym, ludzkim jezykiem: co zostalo zrobione, po co bylo to robione, jakie byly problemy, jak je rozwiazalam i jak moge to pozniej wytlumaczyc nauczycielowi lub komisji.
+﻿# Dziennik projektu Enterprise Watchdog
 
 Projekt nazywa sie `Enterprise Watchdog`. Jest to aplikacja desktopowa w Javie Swing do monitorowania zasobow IT. Program pozwala dodawac zasoby, sprawdzac ich stan, zapisywac historie kontroli, pokazywac incydenty, liczyc SLA i wysylac alerty.
 
@@ -41,7 +39,6 @@ Wazne bylo tez, zeby nie korzystac z pliku `Resourse.java` z folderu `target/cla
 watchdog/src/main/java/com/enterprise/...
 ```
 
-To jest dobra rzecz do wspomnienia na prezentacji, bo pokazuje, ze rozumiem roznice miedzy kodem zrodlowym a wynikiem kompilacji.
 
 ## Etap 1: model danych
 
@@ -132,7 +129,6 @@ Pozniej dodany zostal Maven Wrapper, wiec projekt moze byc uruchamiany takze prz
 .\mvnw.cmd compile exec:java
 ```
 
-To jest wazne, bo osoba sprawdzajaca projekt nie musi miec Maven globalnie skonfigurowanego.
 
 ## Etap 6: dane demo
 
@@ -958,3 +954,43 @@ W README opisalam po polsku:
 Nie tlumaczylam nazw technicznych, ktore musza zostac zgodne z kodem, np. `ResourceService`, `WatchdogFrame`, `Check Now`, `DATABASE`, `mvn test` albo `application.properties`. Takie nazwy sa czescia projektu i powinny wygladac tak samo w kodzie, dokumentacji i podczas prezentacji.
 
 Poprawilam tez tytul diagramu w `docs/class-diagram.puml`, zeby opis diagramu byl po polsku. Samych nazw klas i pakietow w diagramie nie tlumaczylam, bo musza odpowiadac prawdziwej strukturze kodu.
+
+## 02.07.2026 - naprawa uruchamiania programu z pulpitu
+
+Podczas kolejnego sprawdzenia okazalo sie, ze aplikacja znowu nie startuje z pulpitu. Tym razem problem nie byl w kodzie programu ani w wersji Javy. Sprawdzilam najpierw plik `Enterprise Watchdog.cmd` na pulpicie, potem pliki w katalogu `watchdog/target`.
+
+Wynik byl prosty: glowny plik JAR istnial tutaj:
+
+`watchdog/target/enterprise-watchdog.jar`
+
+Ale brakowalo folderu:
+
+`watchdog/target/EnterpriseWatchdog`
+
+To wlasnie do tego folderu wchodzil plik uruchomieniowy z pulpitu. Jezeli folder zostanie usuniety po czyszczeniu projektu albo po niepelnej przebudowie, skrot na pulpicie nie ma czego uruchomic.
+
+Naprawilam to w kilku krokach:
+
+- odtworzylam folder `watchdog/target/EnterpriseWatchdog`;
+- utworzylam w nim podfolder `data`;
+- skopiowalam aktualny `enterprise-watchdog.jar` do folderu aplikacji;
+- dodalam tam lokalny plik `Enterprise Watchdog.cmd`;
+- skopiowalam `install-desktop-shortcut.ps1`;
+- poprawilam komunikat w `build-desktop.bat`, zeby mowil o Java 21, a nie o Java 25;
+- zmienilam plik `Enterprise Watchdog.cmd` na pulpicie tak, aby mial zapasowa sciezke do JAR-a.
+
+Po tej zmianie plik na pulpicie najpierw probuje uruchomic:
+
+`watchdog/target/EnterpriseWatchdog/enterprise-watchdog.jar`
+
+Jezeli tego folderu nie ma, probuje uruchomic:
+
+`watchdog/target/enterprise-watchdog.jar`
+
+Dzieki temu program powinien startowac nawet wtedy, kiedy folder gotowej aplikacji zostanie przypadkowo usuniety, ale Maven zdazyl juz zbudowac glowny plik JAR.
+
+Sprawdzilam tez wersje Javy w systemie. Komputer ma Java 21, czyli dokladnie taka wersje, jakiej wymaga projekt. Na koniec uruchomilam:
+
+`mvn test`
+
+Wynik: 16 testow, 0 bledow. To potwierdza, ze sama aplikacja nadal kompiluje sie i przechodzi testy.

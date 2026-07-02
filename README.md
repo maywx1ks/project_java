@@ -2,8 +2,6 @@
 
 Enterprise Watchdog to aplikacja desktopowa napisana w Javie Swing. Program służy do monitorowania zasobów IT i podstawowej analizy SLA. Użytkownik może dodawać zasoby, uruchamiać kontrole ręcznie albo automatycznie, sprawdzać aktualny status, przeglądać historię, analizować incydenty i odbierać alerty.
 
-Projekt jest przygotowany jako edukacyjny MVP systemu typu enterprise watchdog. Nie jest to pełny komercyjny system monitoringu, ale zawiera najważniejsze elementy wymagane w projekcie zaliczeniowym: GUI, wielowątkowe sprawdzanie zasobów, trwały zapis danych, raport SLA, alerty, testy i dokumentację.
-
 ## Najważniejsze funkcje
 
 - Zarządzanie zasobami:
